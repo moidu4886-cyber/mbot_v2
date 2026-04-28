@@ -134,8 +134,6 @@ async def start(client, message: Message):
             "⚠️ Please join our channel first to use this bot!",
             reply_markup=InlineKeyboardMarkup(btn),
         )
-    # send sticker first    
-    await message.reply_sticker("CAACAgIAAxkBAAFIQiRp8Efa6noJ9ajEnzti4z_tqoGPGQACrDgAApwMWEr8Lk7uaRFE_jsE")
     await message.reply(
         f"""👋 Welcome {message.from_user.mention}!\n✨ This is an Adults Only Video Bot.
 🎬 Premium contents & exclusive access  
