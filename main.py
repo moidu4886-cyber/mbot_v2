@@ -134,11 +134,20 @@ async def start(client, message: Message):
             "⚠️ Please join our channel first to use this bot!",
             reply_markup=InlineKeyboardMarkup(btn),
         )
-
+    # send sticker first    
+    await message.reply_sticker("AAMCAgADGQEAAUhCIWnwR7T1lF26EurQXbzq9byMgkPnAAIQOwACBe5ZSktdKTAP-MLhAQAHbQADOwQ")
     await message.reply(
-        f"👋 Welcome {message.from_user.mention}!\n\nChoose an option below:",
+        f"""👋 Welcome {message.from_user.mention}!\n✨ This is an Adults Only Video Bot.
+🎬 Premium contents & exclusive access  
+👉 Click Watch Now to view available plans
+━━━━━━━━━━━━━━
+⚠️ Disclaimer  
+🔞 ഈ ബോട്ട് 18 വയസിന് മുകളിലുള്ളവർക്ക് മാത്രം  
+🚫 Under 18 – Do not use
+━━━━━━━━━━━━━━
+Choose an option below:""",
         reply_markup=InlineKeyboardMarkup([
-            [InlineKeyboardButton("🎬 Watch Now", callback_data="watch")],
+            [InlineKeyboardButton("🎬 Open Videos", callback_data="watch")],
             [InlineKeyboardButton("🆘 Support",   callback_data="support_info")],
         ]),
     )
@@ -262,23 +271,42 @@ async def cb_handler(client, query):
     if data == "back_home":
         if not await is_subscribed(user_id):
             return await query.answer("❗ You haven't joined the channel yet!", show_alert=True)
+               # send sticker first    
+        await query.message.reply_sticker("AAMCAgADGQEAAUhCJGnwR9rqegn1qMSfO2LjP-2qgY8ZAAKsOAACnAxYSvwuTu5pEUT-AQAHbQADOwQ")
         return await query.message.edit_text(
-            f"👋 Welcome {query.from_user.mention}!\n\nChoose an option below:",
+            f"""👋 Welcome {message.from_user.mention}!\n✨ This is an Adults Only Video Bot.
+🎬 Premium contents & exclusive access  
+👉 Click Watch Now to view available plans
+━━━━━━━━━━━━━━
+⚠️ Disclaimer  
+🔞 ഈ ബോട്ട് 18 വയസിന് മുകളിലുള്ളവർക്ക് മാത്രം  
+🚫 Under 18 – Do not use
+━━━━━━━━━━━━━━
+Choose an option below:""",
             reply_markup=InlineKeyboardMarkup([
-                [InlineKeyboardButton("🎬 Watch Now", callback_data="watch")],
+                [InlineKeyboardButton("🎬 Open Videos", callback_data="watch")],
                 [InlineKeyboardButton("🆘 Support",   callback_data="support_info")],
             ]),
         )
 
     if data == "support_info":
-        settings = await plans.find_one({"plan_id": "settings"})
-        support  = (settings or {}).get("support_id", "@Admin")
-        return await query.answer(f"Contact support: {support}", show_alert=True)
-
+    await query.answer()
+    await query.message.reply(
+        "🆘 Need help? Contact our admin:",
+        reply_markup=InlineKeyboardMarkup([
+            [InlineKeyboardButton("👤 Contact Admin", url="https://t.me/boss_0963")],
+            [InlineKeyboardButton("🔙 Back", callback_data="back_home")],
+        ])
+    )
     if data == "watch":
         if not await is_subscribed(user_id):
             return await query.answer("❗ Please join our channel first!", show_alert=True)
-        btns = [[InlineKeyboardButton(f"📦 Plan {i}", callback_data=f"u_plan_{i}")] for i in range(1, 5)]
+        btns = [
+    [InlineKeyboardButton("🥈 Basic Plan",    callback_data="u_plan_1")],
+    [InlineKeyboardButton("🥇 Standard Plan", callback_data="u_plan_2")],
+    [InlineKeyboardButton("💎 Premium Plan",  callback_data="u_plan_3")],
+    [InlineKeyboardButton("👑 VIP Plan",      callback_data="u_plan_4")],
+]
         btns.append([InlineKeyboardButton("🔙 Back", callback_data="back_home")])
         return await query.message.edit_text(
             "📋 Select your plan:",
