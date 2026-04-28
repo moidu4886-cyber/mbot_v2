@@ -290,14 +290,14 @@ Choose an option below:""",
         )
 
     if data == "support_info":
-    await query.answer()
-    await query.message.reply(
-        "🆘 Need help? Contact our admin:",
-        reply_markup=InlineKeyboardMarkup([
-            [InlineKeyboardButton("👤 Contact Admin", url="https://t.me/boss_0963")],
-            [InlineKeyboardButton("🔙 Back", callback_data="back_home")],
-        ])
-    )
+                await query.answer()
+                await query.message.reply(
+                    "🆘 Need help? Contact our admin:",
+                    reply_markup=InlineKeyboardMarkup([
+                        [InlineKeyboardButton("👤 Contact Admin", url="https://t.me/boss_0963")],
+                        [InlineKeyboardButton("🔙 Back", callback_data="back_home")],
+                    ])
+                )
     if data == "watch":
         if not await is_subscribed(user_id):
             return await query.answer("❗ Please join our channel first!", show_alert=True)
