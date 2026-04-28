@@ -272,7 +272,6 @@ async def cb_handler(client, query):
         if not await is_subscribed(user_id):
             return await query.answer("❗ You haven't joined the channel yet!", show_alert=True)
                # send sticker first    
-        await query.message.reply_sticker("CAACAgIAAxkBAAFIQiFp8Ee09ZRduhLq0F286vW8jIJD5wACEDsAAgXuWUpLXSkwD_jC4TsE")
         return await query.message.edit_text(
             f"""👋 Welcome {message.from_user.mention}!\n✨ This is an Adults Only Video Bot.
 🎬 Premium contents & exclusive access  
